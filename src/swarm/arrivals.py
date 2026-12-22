@@ -26,3 +26,20 @@ def shock_rates(
     rates = constant_rates(num_steps, base)
     rates[first_step - 1 : last_step, zone] = shock_rate
     return rates
+
+
+def drift_rates(num_steps: int, start: list[float], end: list[float]) -> np.ndarray:
+    """Rates slide in a straight line from start (step 1) to end (last step)."""
+    if num_steps < 2:
+        raise ValueError("a drift needs at least 2 steps")
+    if len(start) != len(end):
+        raise ValueError("start and end need one rate per zone")
+    return np.linspace(start, end, num_steps)
+
+
+def sample_arrivals(rates: np.ndarray, seed: int) -> np.ndarray:
+    """Turn average rates into actual box counts. Same seed, same boxes."""
+    if (rates < 0).any():
+        raise ValueError("rates cannot be negative")
+    rng = np.random.default_rng(seed)
+    return rng.poisson(rates)
