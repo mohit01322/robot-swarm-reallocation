@@ -62,7 +62,7 @@ Zone A (zone 0): 2 robots, 3 boxes/step. Zone B (zone 1): 3 robots, 1 box/step. 
 | **Total** | | **21** | | **4** |
 
 B's queue is 0 in both plans (it keeps enough robots for 1 box/step).
-If boxes arrived *after* serving instead, "do nothing" would give 3, 4, ..., 8 = 33, not 21.
+If boxes arrived *after* serving instead, "do nothing" would cost 39, not 21: A's queue would be 3, 4, ..., 8 = 33, and B's would be 1 after every step = 6.
 
 ## Not in this version
 
