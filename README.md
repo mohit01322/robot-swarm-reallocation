@@ -3,6 +3,7 @@
 Look-ahead reallocation of a robot swarm under shifting demand.
 
 Status: work in progress. Done so far: simulator design, package skeleton, the config and state data structures, seeded box arrivals (constant, shock and drift), and the simulator step, tested against a hand-worked example.
+
 ## Plan
 
 Built in 21 days, one module at a time, each with tests and a pull request.
