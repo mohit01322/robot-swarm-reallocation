@@ -2,7 +2,7 @@
 
 Look-ahead reallocation of a robot swarm under shifting demand.
 
-Status: work in progress. Done so far: simulator design, package skeleton, and the config and state data structures.
+Status: work in progress. Done so far: simulator design, package skeleton, the config and state data structures, and seeded box arrivals (constant, shock and drift).
 
 ## Plan
 
