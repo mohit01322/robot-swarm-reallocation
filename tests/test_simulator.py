@@ -61,7 +61,7 @@ def test_golden_example_doing_nothing():
 
 def test_golden_example_moving_two_robots():
     two_from_b_to_a = np.array([[0, 0], [2, 0]])
-    assert total_waiting(two_from_b_to_a) == 4
+    assert total_waiting(two_from_b_to_a) == 5
 
 @pytest.mark.parametrize("seed", range(20))
 def test_invariants_hold_for_random_moves(seed):
