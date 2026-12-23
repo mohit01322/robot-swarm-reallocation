@@ -2,7 +2,7 @@
 
 Look-ahead reallocation of a robot swarm under shifting demand.
 
-Status: work in progress. Done so far: simulator design, package skeleton, the config and state data structures, seeded box arrivals (constant, shock and drift), and the simulator step, tested against a hand-worked example.
+Status: work in progress. Done so far: simulator design, config and state, seeded box arrivals (constant, shock and drift), the simulator step, an episode runner with two independent ways of counting waiting time, and the first baseline controller (equal split).
 
 ## Plan
 
