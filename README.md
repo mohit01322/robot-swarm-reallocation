@@ -1,8 +1,10 @@
 # Robot Swarm Reallocation
 
+[![tests](https://github.com/mohit01322/robot-swarm-reallocation/actions/workflows/tests.yml/badge.svg)](https://github.com/mohit01322/robot-swarm-reallocation/actions/workflows/tests.yml)
+
 Look-ahead reallocation of a robot swarm under shifting demand.
 
-Status: work in progress. Done so far: simulator design, config and state, seeded box arrivals (constant, shock and drift), the simulator step, an episode runner with two independent ways of counting waiting time, and the first baseline controller (equal split).
+Status: work in progress. Done so far: simulator design, config and state, seeded box arrivals (constant, shock and drift), the simulator step, an episode runner with two independent ways of counting waiting time, the first baseline controller (equal split), and automatic tests on every pull request.
 
 ## Plan
 
