@@ -33,3 +33,25 @@ class SquareRootStaffing:
         spare = np.maximum(state.present - target, 0)
         short = np.maximum(target - state.present, 0)
         return plan_transfers(spare, short, self.config.tau)
+
+class QueueAwareStaffing:
+    """Baseline: also counts waiting boxes and robots already on the way."""
+
+    def __init__(self, config: SimConfig, rates: list[float], clear_steps: int):
+        self.config = config
+        self.rates = np.array(rates, dtype=float)  # average boxes per step
+        self.clear_steps = clear_steps  # NEW: aim to clear a queue in this many steps
+
+    def act(self, state: State) -> np.ndarray:
+        boxes_per_step = self.rates + state.queue / self.clear_steps  # NEW
+        need = robots_needed(boxes_per_step / self.config.mu)
+        target = share_robots(need, self.config.num_robots)
+
+        coming = np.zeros_like(state.present)  # NEW: robots walking to each zone
+        for destination, _ in state.in_transit:
+            coming[destination] += 1
+        expected = state.present + coming
+
+        spare = np.minimum(np.maximum(expected - target, 0), state.present)  # NEW
+        short = np.maximum(target - expected, 0)
+        return plan_transfers(spare, short, self.config.tau)
