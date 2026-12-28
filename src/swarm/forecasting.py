@@ -25,3 +25,61 @@ class Holt:
     def forecast(self, h: int) -> np.ndarray:
         """Average boxes expected h steps from now, one number per zone."""
         return np.maximum(self.level + h * self.trend, 0)
+
+    def restart(self, zone: int, new_level: float) -> None:
+        """Forget the past of one zone and start again from a new level."""
+        self.level[zone] = new_level
+        self.trend[zone] = 0
+
+class Cusum:
+    """A guard for one zone: raises an alarm when demand jumps up or down."""
+
+    def __init__(self, normal: float, slack: float, threshold: float):
+        if slack < 0 or threshold <= 0:
+            raise ValueError("slack can't be negative, threshold must be above 0")
+        self.slack = slack
+        self.threshold = threshold
+        self._start_fresh(normal)
+
+    def _start_fresh(self, normal: float) -> None:
+        """Believe a new normal, with no worry yet."""
+        self.normal = normal
+        self.high = 0  # worry about too many boxes
+        self.low = 0  # worry about too few boxes
+        self.high_boxes = []  # boxes seen since high was last 0
+        self.low_boxes = []  # boxes seen since low was last 0
+
+    def update(self, boxes: float) -> bool:
+        """Watch one step. True means alarm: demand has jumped."""
+        self.high = max(self.high + boxes - (self.normal + self.slack), 0)
+        self.low = max(self.low + (self.normal - self.slack) - boxes, 0)
+        self.high_boxes = self.high_boxes + [boxes] if self.high > 0 else []
+        self.low_boxes = self.low_boxes + [boxes] if self.low > 0 else []
+
+        if self.high > self.threshold:
+            self._start_fresh(normal=float(np.mean(self.high_boxes)))
+            return True
+        if self.low > self.threshold:
+            self._start_fresh(normal=float(np.mean(self.low_boxes)))
+            return True
+        return False
+
+class HoltWithCusum:
+    """Holt, plus one CUSUM guard per zone that restarts it after a jump."""
+
+    def __init__(self, holt: Holt, slack: float, threshold: float):
+        self.holt = holt
+        self.guards = [Cusum(level, slack, threshold) for level in holt.level]
+
+    def update(self, boxes: np.ndarray) -> list[bool]:
+        """Learn from one step. Returns which zones raised an alarm."""
+        self.holt.update(boxes)
+        alarms = [guard.update(count) for guard, count in zip(self.guards, boxes)]
+        for zone, alarm in enumerate(alarms):
+            if alarm:
+                self.holt.restart(zone, self.guards[zone].normal)
+        return alarms
+
+    def forecast(self, h: int) -> np.ndarray:
+        """Average boxes expected h steps from now, one number per zone."""
+        return self.holt.forecast(h)
