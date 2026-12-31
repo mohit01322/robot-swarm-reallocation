@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from swarm.forecasting import Holt
+from swarm.forecasting import Holt, TrueRates
 
 
 def test_holt_matches_my_paper_example():
@@ -51,3 +51,11 @@ def test_zones_do_not_affect_each_other():
 def test_bad_alpha_or_beta_is_rejected(alpha, beta):
     with pytest.raises(ValueError):
         Holt(start_level=[1], alpha=alpha, beta=beta)
+
+def test_true_rates_tells_the_rate_h_steps_from_now():
+    # The true rate is 1 in step 1, 2 in step 2 and 3 in step 3.
+    cheat = TrueRates(np.array([[1], [2], [3]]))
+    assert cheat.forecast(1)[0] == 1  # nothing happened yet: next is step 1
+    cheat.update(np.array([0]))  # step 1 is over
+    assert cheat.forecast(1)[0] == 2 # so which step is next, and what is its rate?
+    assert cheat.forecast(9)[0] == 3  # after the end, repeat the last row

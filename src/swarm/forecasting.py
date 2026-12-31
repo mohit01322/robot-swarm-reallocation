@@ -83,3 +83,19 @@ class HoltWithCusum:
     def forecast(self, h: int) -> np.ndarray:
         """Average boxes expected h steps from now, one number per zone."""
         return self.holt.forecast(h)
+
+class TrueRates:
+    """A cheat for comparison only: it is told the true average rates."""
+
+    def __init__(self, rates: np.ndarray):
+        self.rates = rates  # (steps x zones), row 0 = step 1
+        self.steps_done = 0
+
+    def update(self, boxes: np.ndarray) -> None:
+        """Ignore the boxes. Only remember that one more step is over."""
+        self.steps_done += 1
+
+    def forecast(self, h: int) -> np.ndarray:
+        """True averages h steps from now. After the last step, repeat it."""
+        row = min(self.steps_done + h - 1, len(self.rates) - 1)
+        return self.rates[row]

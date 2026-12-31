@@ -1,0 +1,19 @@
+{
+  "walk_price": 0.1,
+  "recent average": {
+    "alpha": 0.1
+  },
+  "Holt": {
+    "alpha": 0.1,
+    "beta": 0.01
+  },
+  "Holt + CUSUM": {
+    "alpha": 0.05,
+    "beta": 0.01,
+    "slack": 1.5,
+    "threshold": 8
+  },
+  "clear_steps_average": 20,
+  "clear_steps_forecast": 30,
+  "horizon": 6
+}

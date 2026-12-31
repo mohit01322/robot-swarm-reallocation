@@ -55,3 +55,18 @@ class QueueAwareStaffing:
         spare = np.minimum(np.maximum(expected - target, 0), state.present)  # NEW
         short = np.maximum(target - expected, 0)
         return plan_transfers(spare, short, self.config.tau)
+
+class WithForecast:
+    """Gives a staffing baseline fresh rates from a forecaster at every step."""
+
+    def __init__(self, controller, forecaster, steps_ahead: int):
+        self.controller = controller  # SquareRootStaffing or QueueAwareStaffing
+        self.forecaster = forecaster  # anything with update() and forecast(h)
+        self.steps_ahead = steps_ahead
+
+    def act(self, state: State) -> np.ndarray:
+        if state.arrived is not None:
+            self.forecaster.update(state.arrived)
+        rates = self.forecaster.forecast(self.steps_ahead)
+        self.controller.rates = np.maximum(rates, 0.01)  # all zeros can't be shared
+        return self.controller.act(state)

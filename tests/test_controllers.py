@@ -3,7 +3,13 @@ import pytest
 
 from swarm.arrivals import sample_arrivals, shock_rates
 from swarm.config import SimConfig
-from swarm.controllers import QueueAwareStaffing, SquareRootStaffing, equal_start
+from swarm.controllers import (
+    QueueAwareStaffing,
+    SquareRootStaffing,
+    WithForecast,
+    equal_start,
+)
+from swarm.forecasting import Holt
 from swarm.runner import run_episode
 from swarm.state import State, initial_state
 
@@ -75,3 +81,26 @@ def test_queue_aware_never_breaks_the_simulator_rules(seed):
     manager = QueueAwareStaffing(config, rates=[3, 3, 3], clear_steps=5)
     result = run_episode(manager, config, equal_start(config), arrivals)
     assert result.robots_sent.sum() > 0
+
+def test_with_forecast_notices_a_shock():
+    # B jumps from 1 to 4 boxes. Fixed rates never notice, a recent average does.
+    arrivals = np.array([[1, 1]] * 5 + [[1, 4]] * 15)
+    fixed = SquareRootStaffing(CONFIG, rates=[1, 1])
+    recent = WithForecast(
+        SquareRootStaffing(CONFIG, rates=[1, 1]),
+        Holt(start_level=[1, 1], alpha=0.5, beta=0),
+        steps_ahead=1,
+    )
+    without = run_episode(fixed, CONFIG, [3, 2], arrivals)
+    with_it = run_episode(recent, CONFIG, [3, 2], arrivals)
+    assert without.robots_sent.sum() == 0  # how many robots does it ever send?
+    assert with_it.total_waiting < without.total_waiting
+
+
+def test_with_forecast_survives_a_forecast_of_zero():
+    controller = WithForecast(
+        SquareRootStaffing(CONFIG, rates=[1, 1]),
+        Holt(start_level=[0, 0], alpha=0.5, beta=0),
+        steps_ahead=1,
+    )
+    assert controller.act(initial_state(CONFIG, [3, 2])).sum() == 0
