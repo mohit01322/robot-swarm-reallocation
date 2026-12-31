@@ -76,8 +76,9 @@ With H = 1 the best plan is to send nobody, because it sees the price but not th
 
 Allowing only whole robots makes this an integer program, which is usually slower to solve, and we solve a new one at every step. So we let the LP use decimals and turn its first step into whole robots afterwards.
 
-**Danger:** always rounding down can freeze the system. If the LP says "send 0.9 of a robot" at every step, rounding down sends 0 every time, and the queue keeps growing. The controller needs a safer way to round, and a test that shows the freeze.
+**Danger:** always rounding down can freeze the system. Example: A needs help, and B and C can each spare only 0.9 of a robot. Rounding down sends 0 from both at every step, so A's queue keeps growing.
 
+**Fix:** round the total to the nearest whole number (0.9 + 0.9 = 1.8, so 2 robots), then give the robots to the biggest decimals first, never more than a zone has. `tests/test_mpc_controller.py` has a test that fails with rounding down and passes with this fix.
 ## Known limits
 
 - The plan is only as good as the predictions.
