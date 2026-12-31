@@ -15,6 +15,7 @@ class State:
     queue: np.ndarray  # queue[z] = boxes waiting in zone z
     present: np.ndarray  # present[z] = robots standing in zone z
     in_transit: list[tuple[int, int]]  # one (destination, arrival step) per robot
+    arrived: np.ndarray | None = None  # boxes that came in this step (None before step 1)
 
 
 def initial_state(config: SimConfig, present: list[int]) -> State:
