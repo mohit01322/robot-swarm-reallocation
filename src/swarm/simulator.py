@@ -44,6 +44,6 @@ def step(
     # 3. Boxes arrive.  4. Serve.  5. Record what is left.
     queue = state.queue + arrivals
     served = np.minimum(queue, config.mu * present)
-    new_state = State(t, queue - served, present, still_walking)
+    new_state = State(t, queue - served, present, still_walking, arrivals.copy())
     check_state(new_state, config)
     return new_state, served

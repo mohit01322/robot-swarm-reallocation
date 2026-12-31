@@ -4,7 +4,7 @@
 
 Look-ahead reallocation of a robot swarm under shifting demand.
 
-Status: work in progress. Done so far: simulator design, config and state, seeded box arrivals (constant, shock and drift), the simulator step, an episode runner with two independent ways of counting waiting time, three baseline controllers (equal split, square-root staffing and a queue-aware version), a Holt demand forecaster with a CUSUM detector that restarts it after a sudden jump (not connected to a controller yet), a look-ahead planner that picks robot moves with a linear program (also not connected yet), and automatic tests on every pull request.
+Status: work in progress. Done so far: simulator design, config and state, seeded box arrivals (constant, shock and drift), the simulator step, an episode runner with two independent ways of counting waiting time, three baseline controllers (equal split, square-root staffing and a queue-aware version), a Holt demand forecaster with a CUSUM detector that restarts it after a sudden jump, a look-ahead (MPC) controller that uses the forecast to plan robot moves with a linear program and re-plans at every step, and automatic tests on every pull request. The controllers have not been compared yet.
 
 ## Plan
 
