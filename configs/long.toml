@@ -1,0 +1,19 @@
+# The long run. One round is 400 steps: the busy zone slides from D to A with a
+# shock in B on the way, then slides back. We repeat it to get 50,000 steps.
+name = "long"
+controllers = ["equal split", "queue-aware + Holt + CUSUM", "MPC"]
+settings = "results/settings.json"
+seed = 3000
+repeat = 125
+
+[demand]
+steps = 200
+start = [0.8, 0.8, 0.8, 4]
+end = [4, 0.8, 0.8, 0.8]
+and_back = true
+
+[shock]
+zone = 1
+shock_rate = 4
+first_step = 81
+last_step = 120

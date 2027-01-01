@@ -7,12 +7,11 @@ SETTINGS = {
     "recent average": {"alpha": 0.1},
     "Holt": {"alpha": 0.1, "beta": 0.05},
     "Holt + CUSUM": {"alpha": 0.1, "beta": 0.05, "slack": 1, "threshold": 10},
-    "clear_steps_average": 5,
-    "clear_steps_forecast": 5,
-    "horizon": 4,
-    "walk_price": 0.1,
+    "square-root + recent average": {"margin": 1},
+    "queue-aware + recent average": {"margin": 1, "clear_steps": 5},
+    "queue-aware + Holt + CUSUM": {"margin": 1, "clear_steps": 5},
+    "MPC": {"horizon": 4, "walk_price": 0.1},
 }
-
 
 def test_no_seed_is_used_for_both_tuning_and_testing():
     assert set(ex.TUNING_SEEDS) & set(ex.TEST_SEEDS) == set()

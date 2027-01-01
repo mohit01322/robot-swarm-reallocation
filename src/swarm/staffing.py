@@ -3,9 +3,9 @@
 import numpy as np
 
 
-def robots_needed(load: np.ndarray) -> np.ndarray:
+def robots_needed(load: np.ndarray, margin: float = 1) -> np.ndarray:
     """Square-root staffing: average load plus a safety margin."""
-    return load + np.sqrt(load)
+    return load + margin * np.sqrt(load)
 
 
 def share_robots(need: np.ndarray, num_robots: int) -> np.ndarray:

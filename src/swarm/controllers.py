@@ -23,38 +23,44 @@ class EqualSplit:
 class SquareRootStaffing:
     """Baseline: staff each zone for its average demand. Ignores the queues."""
 
-    def __init__(self, config: SimConfig, rates: list[float]):
+    def __init__(self, config: SimConfig, rates: list[float], margin: float = 1):
         self.config = config
         self.rates = np.array(rates, dtype=float)  # average boxes per step
+        self.margin = margin  # how big the safety margin is
 
     def act(self, state: State) -> np.ndarray:
-        need = robots_needed(self.rates / self.config.mu)
+        need = robots_needed(self.rates / self.config.mu, self.margin)
         target = share_robots(need, self.config.num_robots)
         spare = np.maximum(state.present - target, 0)
         short = np.maximum(target - state.present, 0)
         return plan_transfers(spare, short, self.config.tau)
 
+
 class QueueAwareStaffing:
     """Baseline: also counts waiting boxes and robots already on the way."""
 
-    def __init__(self, config: SimConfig, rates: list[float], clear_steps: int):
+    def __init__(
+        self, config: SimConfig, rates: list[float], clear_steps: int, margin: float = 1
+    ):
         self.config = config
         self.rates = np.array(rates, dtype=float)  # average boxes per step
-        self.clear_steps = clear_steps  # NEW: aim to clear a queue in this many steps
+        self.clear_steps = clear_steps  # aim to clear a queue in this many steps
+        self.margin = margin  # how big the safety margin is
 
     def act(self, state: State) -> np.ndarray:
-        boxes_per_step = self.rates + state.queue / self.clear_steps  # NEW
-        need = robots_needed(boxes_per_step / self.config.mu)
+        boxes_per_step = self.rates + state.queue / self.clear_steps
+        need = robots_needed(boxes_per_step / self.config.mu, self.margin)
         target = share_robots(need, self.config.num_robots)
 
-        coming = np.zeros_like(state.present)  # NEW: robots walking to each zone
+        coming = np.zeros_like(state.present)  # robots walking to each zone
         for destination, _ in state.in_transit:
             coming[destination] += 1
         expected = state.present + coming
 
-        spare = np.minimum(np.maximum(expected - target, 0), state.present)  # NEW
+        spare = np.minimum(np.maximum(expected - target, 0), state.present)
         short = np.maximum(target - expected, 0)
         return plan_transfers(spare, short, self.config.tau)
+
 
 class WithForecast:
     """Gives a staffing baseline fresh rates from a forecaster at every step."""

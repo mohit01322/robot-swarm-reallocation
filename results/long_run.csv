@@ -1,0 +1,4 @@
+controller,steps,wait,trips,most_waiting,part_1,part_2,part_3,part_4,part_5
+equal split,50000,7.571,0,175,48.0,54.73,51.32,50.11,50.45
+queue-aware + Holt + CUSUM,50000,0.369,6859,63,2.5,2.41,2.49,2.47,2.54
+MPC,50000,0.397,5801,48,2.61,2.62,2.78,2.63,2.71

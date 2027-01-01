@@ -10,6 +10,9 @@ def plan_transfers(spare: np.ndarray, short: np.ndarray, tau) -> np.ndarray:
     A zone is never spare and short at once, so no robot moves to its own zone.
     """
     num_zones = len(spare)
+    if spare.sum() == 0 or short.sum() == 0:  # nobody has to walk, skip the solver
+        return np.zeros((num_zones, num_zones), dtype=int)
+
     rules, limits = [], []
     for z in range(num_zones):
         sent = np.zeros((num_zones, num_zones))
@@ -33,3 +36,4 @@ def plan_transfers(spare: np.ndarray, short: np.ndarray, tau) -> np.ndarray:
     if not result.success:
         raise RuntimeError(f"transfer LP failed: {result.message}")
     return np.rint(result.x).astype(int).reshape(num_zones, num_zones)
+

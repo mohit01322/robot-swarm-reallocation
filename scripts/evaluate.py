@@ -1,4 +1,4 @@
-"""Run every controller once on the 30 test seeds, with the frozen settings."""
+"""Run every controller once on the 1,000 test seeds, with the frozen settings."""
 
 import csv
 import json
@@ -6,62 +6,54 @@ from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 from pathlib import Path
 
+import numpy as np
+
 from swarm import experiment as ex
 from swarm.comparison import compare
 from swarm.evaluation import run_seeds
 
-RESULTS = Path("results")
-SETTINGS = json.loads((RESULTS / "settings.json").read_text())
-PRICES = [0, 0.03, 0.1, 0.3, 1]  # the walking price sweep, shock only
+SETTINGS = json.loads(Path("results/settings.json").read_text())
+PART = 100  # seeds per job, so that every core stays busy until the end
 
 
 def run(job):
-    """One player in one situation at one walking price, on all 30 seeds."""
-    name, scenario_number, price = job
-    settings = {**SETTINGS, "walk_price": price}
+    """One player in one situation, on one part of the test seeds."""
+    number, name, first = job
+    seeds = ex.TEST_SEEDS[first : first + PART]
     return run_seeds(
-        lambda scenario: ex.make_controller(name, scenario, settings),
-        ex.SCENARIOS[scenario_number], ex.TEST_SEEDS, ex.CONFIG,
+        lambda scenario: ex.make_controller(name, scenario, SETTINGS),
+        ex.SCENARIOS[number], seeds, ex.CONFIG,
     )
 
 
-def save(filename: str, rows: list[dict]) -> None:
-    with open(RESULTS / filename, "w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=rows[0].keys(), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
 def main():
-    frozen = SETTINGS["walk_price"]
-    jobs = [(n, i, frozen) for i, n in product(range(len(ex.SCENARIOS)), ex.PLAYERS)]
-    sweep = [("MPC", 1, price) for price in PRICES]  # 1 = shock
+    parts = range(0, len(ex.TEST_SEEDS), PART)
+    jobs = list(product(range(len(ex.SCENARIOS)), ex.PLAYERS, parts))
+    waits, trips = {}, {}
     with ProcessPoolExecutor() as pool:
-        outcomes = dict(zip(jobs + sweep, pool.map(run, jobs + sweep)))
+        for done, (job, outcome) in enumerate(zip(jobs, pool.map(run, jobs)), start=1):
+            player = job[:2]  # (situation, name)
+            waits[player] = np.append(waits.get(player, []), outcome[0])
+            trips[player] = np.append(trips.get(player, []), outcome[1])
+            print(f"\r{done} of {len(jobs)} done", end="", flush=True)
+    print()
 
-    runs, summary = [], []
-    for name, i, _ in jobs:
-        waits, trips = outcomes[name, i, frozen]
-        scenario = ex.SCENARIOS[i].name
-        for seed, wait, trip in zip(ex.TEST_SEEDS, waits, trips):
-            runs.append(dict(scenario=scenario, controller=name, seed=seed,
-                             wait=round(wait, 6), trips=trip))
-        c = compare(waits, outcomes["MPC", i, frozen][0])  # this one minus MPC
-        summary.append(dict(
-            scenario=scenario, controller=name,
-            wait=round(waits.mean(), 3), trips=round(trips.mean(), 1),
+    rows = []
+    for number, name in waits:
+        c = compare(waits[number, name], waits[number, "MPC"])  # this one minus MPC
+        rows.append(dict(
+            scenario=ex.SCENARIOS[number].name, controller=name,
+            wait=round(waits[number, name].mean(), 3),
+            trips=round(trips[number, name].mean(), 1),
             mpc_saves=round(c.saving, 3), low=round(c.low, 3), high=round(c.high, 3),
             mpc_wins=c.wins, mpc_losses=c.losses, ties=c.ties,
         ))
-    save("runs.csv", runs)
-    save("summary.csv", summary)
-    save("price_sweep.csv", [
-        dict(walk_price=price, wait=round(outcomes["MPC", 1, price][0].mean(), 3),
-             trips=round(outcomes["MPC", 1, price][1].mean(), 1))
-        for price in PRICES
-    ])
-    print("  ".join(summary[0]))
-    for row in summary:
+    with open("results/summary.csv", "w", newline="") as file:
+        writer = csv.DictWriter(file, rows[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    print("  ".join(rows[0]))
+    for row in rows:
         print("  ".join(str(value) for value in row.values()))
 
 

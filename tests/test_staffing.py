@@ -28,3 +28,7 @@ def test_shares_always_add_up_to_all_robots(seed):
 def test_all_zero_need_is_rejected():
     with pytest.raises(ValueError, match="at least one zone above 0"):
         share_robots(np.array([0, 0]), 12)
+
+
+def test_a_bigger_margin_asks_for_more_robots():
+    assert robots_needed(np.array([1, 4, 9]), margin=2).tolist() == [3,8,15]

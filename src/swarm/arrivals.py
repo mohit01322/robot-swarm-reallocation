@@ -10,6 +10,19 @@ def constant_rates(num_steps: int, base: list[float]) -> np.ndarray:
     return np.tile(np.array(base, dtype=float), (num_steps, 1))
 
 
+def add_shock(
+    rates: np.ndarray, zone: int, shock_rate: float, first_step: int, last_step: int
+) -> np.ndarray:
+    """Copy of rates where one zone jumps to shock_rate. Both steps included."""
+    if not 0 <= zone < rates.shape[1]:
+        raise ValueError("zone is not a real zone")
+    if not 1 <= first_step <= last_step <= len(rates):
+        raise ValueError("shock steps must fit inside the run")
+    rates = rates.copy()
+    rates[first_step - 1 : last_step, zone] = shock_rate
+    return rates
+
+
 def shock_rates(
     num_steps: int,
     base: list[float],
@@ -18,15 +31,9 @@ def shock_rates(
     first_step: int,
     last_step: int,
 ) -> np.ndarray:
-    """One zone jumps to shock_rate from first_step to last_step, both included."""
-    if not 0 <= zone < len(base):
-        raise ValueError("zone is not a real zone")
-    if not 1 <= first_step <= last_step <= num_steps:
-        raise ValueError("shock steps must fit inside the run")
+    """Steady demand, except that one zone jumps for a while."""
     rates = constant_rates(num_steps, base)
-    rates[first_step - 1 : last_step, zone] = shock_rate
-    return rates
-
+    return add_shock(rates, zone, shock_rate, first_step, last_step)
 
 def drift_rates(num_steps: int, start: list[float], end: list[float]) -> np.ndarray:
     """Rates slide in a straight line from start (step 1) to end (last step)."""

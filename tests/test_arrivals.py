@@ -1,6 +1,7 @@
 import pytest
 
 from swarm.arrivals import (
+    add_shock,
     constant_rates,
     drift_rates,
     sample_arrivals,
@@ -58,3 +59,10 @@ def test_shock_in_missing_zone_is_rejected():
         shock_rates(
             num_steps=5, base=[1, 1], zone=2, shock_rate=4, first_step=3, last_step=4
         )
+
+def test_shock_on_top_of_a_drift():
+    drift = drift_rates(num_steps=5, start=[1, 5], end=[5, 1])
+    both = add_shock(drift, zone=1, shock_rate=9, first_step=2, last_step=3)
+    assert both[:, 0].tolist() == [1, 2, 3, 4, 5]
+    assert both[:, 1].tolist() == [5,9 ,9 ,2 ,1 ]
+    assert drift[:, 1].tolist() == [5, 4, 3, 2, 1]  # the original is untouched
