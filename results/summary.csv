@@ -20,3 +20,10 @@ drift,queue-aware + Holt + CUSUM,0.196,42.3,-0.045,-0.071,-0.019,9,21,0
 drift,MPC,0.241,36.9,0.0,0.0,0.0,0,0,30
 drift,MPC without CUSUM,0.243,44.3,0.002,-0.022,0.027,12,17,1
 drift,MPC with true rates,0.181,17.0,-0.06,-0.081,-0.039,4,26,0
+shock + drift,equal split,5.338,0.0,3.974,3.334,4.614,30,0,0
+shock + drift,square-root + recent average,1.835,45.3,0.471,0.208,0.735,21,9,0
+shock + drift,queue-aware + recent average,1.542,68.5,0.178,-0.037,0.393,18,12,0
+shock + drift,queue-aware + Holt + CUSUM,1.421,47.2,0.057,-0.143,0.256,16,14,0
+shock + drift,MPC,1.364,56.7,0.0,0.0,0.0,0,0,30
+shock + drift,MPC without CUSUM,1.313,70.6,-0.051,-0.207,0.105,19,11,0
+shock + drift,MPC with true rates,0.804,40.8,-0.56,-0.722,-0.398,0,30,0

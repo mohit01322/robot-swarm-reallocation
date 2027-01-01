@@ -629,3 +629,213 @@ drift,MPC with true rates,1026,0.196276,15
 drift,MPC with true rates,1027,0.178571,16
 drift,MPC with true rates,1028,0.146341,13
 drift,MPC with true rates,1029,0.158654,15
+shock + drift,equal split,1000,3.220109,0
+shock + drift,equal split,1001,7.576819,0
+shock + drift,equal split,1002,2.692105,0
+shock + drift,equal split,1003,3.917112,0
+shock + drift,equal split,1004,4.143229,0
+shock + drift,equal split,1005,9.819512,0
+shock + drift,equal split,1006,3.317259,0
+shock + drift,equal split,1007,5.654286,0
+shock + drift,equal split,1008,3.952632,0
+shock + drift,equal split,1009,7.279778,0
+shock + drift,equal split,1010,7.048969,0
+shock + drift,equal split,1011,6.219577,0
+shock + drift,equal split,1012,6.79638,0
+shock + drift,equal split,1013,6.063452,0
+shock + drift,equal split,1014,4.157459,0
+shock + drift,equal split,1015,7.581864,0
+shock + drift,equal split,1016,3.477273,0
+shock + drift,equal split,1017,4.319035,0
+shock + drift,equal split,1018,4.489583,0
+shock + drift,equal split,1019,4.520286,0
+shock + drift,equal split,1020,6.588235,0
+shock + drift,equal split,1021,4.524064,0
+shock + drift,equal split,1022,4.2,0
+shock + drift,equal split,1023,5.2019,0
+shock + drift,equal split,1024,5.781327,0
+shock + drift,equal split,1025,5.0,0
+shock + drift,equal split,1026,5.305556,0
+shock + drift,equal split,1027,6.97954,0
+shock + drift,equal split,1028,3.098446,0
+shock + drift,equal split,1029,7.212121,0
+shock + drift,square-root + recent average,1000,1.532609,55
+shock + drift,square-root + recent average,1001,1.746631,44
+shock + drift,square-root + recent average,1002,1.468421,49
+shock + drift,square-root + recent average,1003,0.989305,54
+shock + drift,square-root + recent average,1004,1.40625,51
+shock + drift,square-root + recent average,1005,2.52439,52
+shock + drift,square-root + recent average,1006,1.639594,45
+shock + drift,square-root + recent average,1007,0.742857,39
+shock + drift,square-root + recent average,1008,2.623684,37
+shock + drift,square-root + recent average,1009,2.052632,51
+shock + drift,square-root + recent average,1010,1.541237,44
+shock + drift,square-root + recent average,1011,2.52381,49
+shock + drift,square-root + recent average,1012,2.368778,36
+shock + drift,square-root + recent average,1013,2.522843,47
+shock + drift,square-root + recent average,1014,1.389503,49
+shock + drift,square-root + recent average,1015,2.36272,45
+shock + drift,square-root + recent average,1016,1.368687,52
+shock + drift,square-root + recent average,1017,2.155496,38
+shock + drift,square-root + recent average,1018,1.963542,46
+shock + drift,square-root + recent average,1019,2.145585,43
+shock + drift,square-root + recent average,1020,2.538824,45
+shock + drift,square-root + recent average,1021,0.73262,39
+shock + drift,square-root + recent average,1022,0.935294,41
+shock + drift,square-root + recent average,1023,1.907363,41
+shock + drift,square-root + recent average,1024,2.695332,51
+shock + drift,square-root + recent average,1025,2.651741,45
+shock + drift,square-root + recent average,1026,0.730556,46
+shock + drift,square-root + recent average,1027,2.30179,48
+shock + drift,square-root + recent average,1028,1.082902,34
+shock + drift,square-root + recent average,1029,2.416667,42
+shock + drift,queue-aware + recent average,1000,1.521739,84
+shock + drift,queue-aware + recent average,1001,1.633423,72
+shock + drift,queue-aware + recent average,1002,0.857895,63
+shock + drift,queue-aware + recent average,1003,1.508021,88
+shock + drift,queue-aware + recent average,1004,1.361979,77
+shock + drift,queue-aware + recent average,1005,2.312195,60
+shock + drift,queue-aware + recent average,1006,1.558376,76
+shock + drift,queue-aware + recent average,1007,0.885714,61
+shock + drift,queue-aware + recent average,1008,1.907895,68
+shock + drift,queue-aware + recent average,1009,1.307479,74
+shock + drift,queue-aware + recent average,1010,1.069588,65
+shock + drift,queue-aware + recent average,1011,1.550265,68
+shock + drift,queue-aware + recent average,1012,2.070136,56
+shock + drift,queue-aware + recent average,1013,1.502538,67
+shock + drift,queue-aware + recent average,1014,0.90884,73
+shock + drift,queue-aware + recent average,1015,1.869018,63
+shock + drift,queue-aware + recent average,1016,1.482323,66
+shock + drift,queue-aware + recent average,1017,1.485255,62
+shock + drift,queue-aware + recent average,1018,1.481771,73
+shock + drift,queue-aware + recent average,1019,2.171838,63
+shock + drift,queue-aware + recent average,1020,2.2,69
+shock + drift,queue-aware + recent average,1021,0.863636,50
+shock + drift,queue-aware + recent average,1022,0.944118,75
+shock + drift,queue-aware + recent average,1023,1.912114,64
+shock + drift,queue-aware + recent average,1024,3.253071,89
+shock + drift,queue-aware + recent average,1025,1.865672,67
+shock + drift,queue-aware + recent average,1026,0.855556,63
+shock + drift,queue-aware + recent average,1027,1.424552,81
+shock + drift,queue-aware + recent average,1028,0.966321,57
+shock + drift,queue-aware + recent average,1029,1.542929,62
+shock + drift,queue-aware + Holt + CUSUM,1000,1.125,56
+shock + drift,queue-aware + Holt + CUSUM,1001,0.886792,45
+shock + drift,queue-aware + Holt + CUSUM,1002,0.865789,42
+shock + drift,queue-aware + Holt + CUSUM,1003,1.419786,58
+shock + drift,queue-aware + Holt + CUSUM,1004,1.466146,60
+shock + drift,queue-aware + Holt + CUSUM,1005,3.192683,52
+shock + drift,queue-aware + Holt + CUSUM,1006,1.903553,63
+shock + drift,queue-aware + Holt + CUSUM,1007,0.92,33
+shock + drift,queue-aware + Holt + CUSUM,1008,2.139474,55
+shock + drift,queue-aware + Holt + CUSUM,1009,0.975069,59
+shock + drift,queue-aware + Holt + CUSUM,1010,0.945876,46
+shock + drift,queue-aware + Holt + CUSUM,1011,0.965608,44
+shock + drift,queue-aware + Holt + CUSUM,1012,2.153846,34
+shock + drift,queue-aware + Holt + CUSUM,1013,0.72335,51
+shock + drift,queue-aware + Holt + CUSUM,1014,0.665746,56
+shock + drift,queue-aware + Holt + CUSUM,1015,1.581864,29
+shock + drift,queue-aware + Holt + CUSUM,1016,1.484848,37
+shock + drift,queue-aware + Holt + CUSUM,1017,1.072386,41
+shock + drift,queue-aware + Holt + CUSUM,1018,1.182292,40
+shock + drift,queue-aware + Holt + CUSUM,1019,2.501193,40
+shock + drift,queue-aware + Holt + CUSUM,1020,1.312941,43
+shock + drift,queue-aware + Holt + CUSUM,1021,1.334225,50
+shock + drift,queue-aware + Holt + CUSUM,1022,1.167647,54
+shock + drift,queue-aware + Holt + CUSUM,1023,1.836105,42
+shock + drift,queue-aware + Holt + CUSUM,1024,1.931204,55
+shock + drift,queue-aware + Holt + CUSUM,1025,1.947761,54
+shock + drift,queue-aware + Holt + CUSUM,1026,1.227778,54
+shock + drift,queue-aware + Holt + CUSUM,1027,1.104859,46
+shock + drift,queue-aware + Holt + CUSUM,1028,0.787565,31
+shock + drift,queue-aware + Holt + CUSUM,1029,1.79798,46
+shock + drift,MPC,1000,1.059783,55
+shock + drift,MPC,1001,1.070081,50
+shock + drift,MPC,1002,1.3,48
+shock + drift,MPC,1003,2.243316,56
+shock + drift,MPC,1004,1.460938,55
+shock + drift,MPC,1005,2.573171,54
+shock + drift,MPC,1006,1.479695,69
+shock + drift,MPC,1007,1.04,54
+shock + drift,MPC,1008,1.068421,53
+shock + drift,MPC,1009,0.759003,85
+shock + drift,MPC,1010,1.152062,60
+shock + drift,MPC,1011,1.126984,53
+shock + drift,MPC,1012,1.678733,43
+shock + drift,MPC,1013,1.083756,45
+shock + drift,MPC,1014,0.972376,63
+shock + drift,MPC,1015,1.403023,78
+shock + drift,MPC,1016,1.734848,52
+shock + drift,MPC,1017,1.24933,52
+shock + drift,MPC,1018,0.841146,54
+shock + drift,MPC,1019,1.458234,51
+shock + drift,MPC,1020,1.677647,51
+shock + drift,MPC,1021,0.925134,37
+shock + drift,MPC,1022,0.917647,63
+shock + drift,MPC,1023,1.0,52
+shock + drift,MPC,1024,1.565111,65
+shock + drift,MPC,1025,3.310945,65
+shock + drift,MPC,1026,1.069444,67
+shock + drift,MPC,1027,1.31202,53
+shock + drift,MPC,1028,1.297927,77
+shock + drift,MPC,1029,1.090909,41
+shock + drift,MPC without CUSUM,1000,1.046196,73
+shock + drift,MPC without CUSUM,1001,1.22372,103
+shock + drift,MPC without CUSUM,1002,1.486842,58
+shock + drift,MPC without CUSUM,1003,1.347594,88
+shock + drift,MPC without CUSUM,1004,1.59375,82
+shock + drift,MPC without CUSUM,1005,1.917073,48
+shock + drift,MPC without CUSUM,1006,1.332487,73
+shock + drift,MPC without CUSUM,1007,0.502857,92
+shock + drift,MPC without CUSUM,1008,1.242105,69
+shock + drift,MPC without CUSUM,1009,1.041551,83
+shock + drift,MPC without CUSUM,1010,1.35567,114
+shock + drift,MPC without CUSUM,1011,1.145503,58
+shock + drift,MPC without CUSUM,1012,1.728507,46
+shock + drift,MPC without CUSUM,1013,1.246193,72
+shock + drift,MPC without CUSUM,1014,1.176796,59
+shock + drift,MPC without CUSUM,1015,1.602015,84
+shock + drift,MPC without CUSUM,1016,1.815657,43
+shock + drift,MPC without CUSUM,1017,1.345845,67
+shock + drift,MPC without CUSUM,1018,1.119792,78
+shock + drift,MPC without CUSUM,1019,1.455847,65
+shock + drift,MPC without CUSUM,1020,1.816471,45
+shock + drift,MPC without CUSUM,1021,0.820856,45
+shock + drift,MPC without CUSUM,1022,0.626471,53
+shock + drift,MPC without CUSUM,1023,1.361045,56
+shock + drift,MPC without CUSUM,1024,1.115479,69
+shock + drift,MPC without CUSUM,1025,1.701493,54
+shock + drift,MPC without CUSUM,1026,0.988889,89
+shock + drift,MPC without CUSUM,1027,1.434783,110
+shock + drift,MPC without CUSUM,1028,1.370466,81
+shock + drift,MPC without CUSUM,1029,1.429293,62
+shock + drift,MPC with true rates,1000,0.464674,43
+shock + drift,MPC with true rates,1001,0.571429,49
+shock + drift,MPC with true rates,1002,0.734211,43
+shock + drift,MPC with true rates,1003,0.716578,54
+shock + drift,MPC with true rates,1004,0.971354,46
+shock + drift,MPC with true rates,1005,1.32439,32
+shock + drift,MPC with true rates,1006,0.984772,52
+shock + drift,MPC with true rates,1007,0.702857,39
+shock + drift,MPC with true rates,1008,0.736842,43
+shock + drift,MPC with true rates,1009,0.313019,25
+shock + drift,MPC with true rates,1010,0.502577,45
+shock + drift,MPC with true rates,1011,0.537037,49
+shock + drift,MPC with true rates,1012,1.434389,27
+shock + drift,MPC with true rates,1013,0.972081,49
+shock + drift,MPC with true rates,1014,0.60221,40
+shock + drift,MPC with true rates,1015,1.156171,42
+shock + drift,MPC with true rates,1016,1.174242,49
+shock + drift,MPC with true rates,1017,0.608579,39
+shock + drift,MPC with true rates,1018,0.635417,43
+shock + drift,MPC with true rates,1019,1.050119,36
+shock + drift,MPC with true rates,1020,1.094118,36
+shock + drift,MPC with true rates,1021,0.457219,29
+shock + drift,MPC with true rates,1022,0.594118,41
+shock + drift,MPC with true rates,1023,0.976247,47
+shock + drift,MPC with true rates,1024,0.909091,46
+shock + drift,MPC with true rates,1025,1.072139,30
+shock + drift,MPC with true rates,1026,0.411111,35
+shock + drift,MPC with true rates,1027,0.780051,54
+shock + drift,MPC with true rates,1028,0.733161,23
+shock + drift,MPC with true rates,1029,0.901515,38
