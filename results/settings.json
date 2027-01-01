@@ -10,10 +10,10 @@
   "Holt + CUSUM": {
     "alpha": 0.05,
     "beta": 0.01,
-    "slack": 1.5,
-    "threshold": 8
+    "slack": 1,
+    "threshold": 12
   },
-  "clear_steps_average": 20,
-  "clear_steps_forecast": 30,
-  "horizon": 6
+  "clear_steps_average": 50,
+  "clear_steps_forecast": 50,
+  "horizon": 10
 }

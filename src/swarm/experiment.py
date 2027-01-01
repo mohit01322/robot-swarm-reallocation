@@ -38,8 +38,8 @@ PLAYERS = [
     "MPC without CUSUM",
     "MPC with true rates",
 ]
-TUNING_SEEDS = range(0, 20)
-TEST_SEEDS = range(1000, 1030)
+TUNING_SEEDS = range(0, 100)
+TEST_SEEDS = range(4000, 5000)  # new seeds, used only for the final test
 
 
 def queue_aware(start, forecaster, clear_steps: int) -> WithForecast:
