@@ -9,11 +9,12 @@ OTHERS = [
     "queue-aware + recent average",
     "queue-aware + Holt + CUSUM",
 ]
+SITUATIONS = ["constant", "shock", "drift", "shock + drift"]
 with open("results/summary.csv") as file:
     rows = {(row["scenario"], row["controller"]): row for row in csv.DictReader(file)}
 
-fig, axes = plt.subplots(1, 3, figsize=(12, 3), sharey=True)
-for ax, scenario in zip(axes, ["constant", "shock", "drift"]):
+fig, axes = plt.subplots(1, 4, figsize=(14, 3), sharey=True)
+for ax, scenario in zip(axes, SITUATIONS):
     for y, name in enumerate(OTHERS):
         row = rows[scenario, name]
         low, saving, high = (float(row[key]) for key in ("low", "mpc_saves", "high"))
