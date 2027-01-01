@@ -1,29 +1,29 @@
 scenario,controller,wait,trips,mpc_saves,low,high,mpc_wins,mpc_losses,ties
 constant,equal split,0.014,0.0,0.0,0.0,0.0,0,0,1000
-constant,square-root + recent average,0.04,53.7,0.026,0.025,0.026,998,0,2
-constant,queue-aware + recent average,0.052,74.4,0.038,0.037,0.039,1000,0,0
-constant,queue-aware + Holt + CUSUM,0.032,33.2,0.018,0.017,0.018,996,1,3
+constant,square-root + recent average,0.035,46.7,0.02,0.02,0.021,1000,0,0
+constant,queue-aware + recent average,0.041,58.5,0.027,0.026,0.028,1000,0,0
+constant,queue-aware + Holt + CUSUM,0.025,22.1,0.011,0.011,0.011,963,3,34
 constant,MPC,0.014,0.0,0.0,0.0,0.0,0,0,1000
 constant,MPC without CUSUM,0.014,0.0,0.0,0.0,0.0,0,0,1000
 constant,MPC with true rates,0.014,0.0,0.0,0.0,0.0,0,0,1000
-shock,equal split,4.375,0.0,3.863,3.772,3.954,1000,0,0
-shock,square-root + recent average,0.34,51.9,-0.172,-0.185,-0.159,155,843,2
-shock,queue-aware + recent average,0.361,70.9,-0.151,-0.163,-0.139,167,828,5
-shock,queue-aware + Holt + CUSUM,0.349,38.3,-0.163,-0.174,-0.153,125,871,4
-shock,MPC,0.512,16.6,0.0,0.0,0.0,0,0,1000
-shock,MPC without CUSUM,0.482,16.4,-0.03,-0.039,-0.021,394,593,13
-shock,MPC with true rates,0.23,7.7,-0.282,-0.291,-0.273,14,986,0
-drift,equal split,3.165,0.0,2.928,2.855,3.001,1000,0,0
-drift,square-root + recent average,0.194,44.6,-0.044,-0.047,-0.04,249,748,3
-drift,queue-aware + recent average,0.228,61.8,-0.01,-0.014,-0.006,453,546,1
-drift,queue-aware + Holt + CUSUM,0.189,35.6,-0.049,-0.053,-0.045,214,782,4
-drift,MPC,0.238,35.5,0.0,0.0,0.0,0,0,1000
-drift,MPC without CUSUM,0.271,51.9,0.033,0.028,0.038,673,322,5
-drift,MPC with true rates,0.188,19.6,-0.049,-0.053,-0.046,189,805,6
-shock + drift,equal split,4.855,0.0,3.527,3.431,3.623,1000,0,0
-shock + drift,square-root + recent average,1.774,44.4,0.446,0.415,0.477,801,197,2
-shock + drift,queue-aware + recent average,1.763,62.3,0.435,0.406,0.464,815,183,2
-shock + drift,queue-aware + Holt + CUSUM,1.381,41.2,0.052,0.027,0.078,509,487,4
-shock + drift,MPC,1.328,59.5,0.0,0.0,0.0,0,0,1000
-shock + drift,MPC without CUSUM,1.446,74.2,0.118,0.1,0.136,675,323,2
-shock + drift,MPC with true rates,0.902,43.5,-0.426,-0.443,-0.409,53,945,2
+shock,equal split,4.319,0.0,3.847,3.765,3.929,1000,0,0
+shock,square-root + recent average,0.343,45.0,-0.13,-0.141,-0.119,182,815,3
+shock,queue-aware + recent average,0.387,57.8,-0.085,-0.096,-0.075,245,748,7
+shock,queue-aware + Holt + CUSUM,0.326,27.0,-0.146,-0.155,-0.138,116,878,6
+shock,MPC,0.473,12.4,0.0,0.0,0.0,0,0,1000
+shock,MPC without CUSUM,0.471,9.5,-0.002,-0.01,0.006,486,492,22
+shock,MPC with true rates,0.216,5.2,-0.257,-0.265,-0.249,16,981,3
+drift,equal split,3.214,0.0,3.034,2.96,3.107,1000,0,0
+drift,square-root + recent average,0.166,35.3,-0.014,-0.017,-0.012,359,630,11
+drift,queue-aware + recent average,0.179,46.1,-0.001,-0.003,0.001,503,487,10
+drift,queue-aware + Holt + CUSUM,0.15,24.0,-0.03,-0.033,-0.028,192,804,4
+drift,MPC,0.18,12.0,0.0,0.0,0.0,0,0,1000
+drift,MPC without CUSUM,0.18,16.4,-0.0,-0.003,0.002,466,525,9
+drift,MPC with true rates,0.185,8.8,0.005,0.003,0.008,567,421,12
+shock + drift,equal split,4.891,0.0,3.591,3.496,3.685,1000,0,0
+shock + drift,square-root + recent average,1.872,37.0,0.571,0.538,0.605,857,142,1
+shock + drift,queue-aware + recent average,1.807,50.8,0.506,0.478,0.535,861,138,1
+shock + drift,queue-aware + Holt + CUSUM,1.469,33.2,0.168,0.143,0.194,625,375,0
+shock + drift,MPC,1.3,35.5,0.0,0.0,0.0,0,0,1000
+shock + drift,MPC without CUSUM,1.379,42.3,0.078,0.062,0.095,636,358,6
+shock + drift,MPC with true rates,0.831,29.0,-0.47,-0.486,-0.453,28,972,0
