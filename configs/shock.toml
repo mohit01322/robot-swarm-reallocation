@@ -1,0 +1,17 @@
+# The plain shock: zone A jumps from 0.8 to 4 boxes per step in steps 81 to 120.
+name = "shock"
+controllers = ["equal split", "queue-aware + Holt + CUSUM", "MPC"]
+settings = "results/settings.json"
+seed = 4000
+counted_steps = [81, 120]
+
+[demand]
+steps = 200
+start = [0.8, 0.8, 0.8, 0.8]
+end = [0.8, 0.8, 0.8, 0.8]
+
+[shock]
+zone = 0
+shock_rate = 4
+first_step = 81
+last_step = 120
