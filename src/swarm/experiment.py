@@ -1,6 +1,6 @@
 """The Day 14 experiment: the warehouse, the situations and the players."""
 
-from swarm.arrivals import constant_rates, drift_rates, shock_rates
+from swarm.arrivals import add_shock, constant_rates, drift_rates, shock_rates
 from swarm.config import SimConfig
 from swarm.controllers import (
     EqualSplit,
@@ -19,10 +19,15 @@ CONFIG = SimConfig(
     mu=1,
     tau=tuple(tuple(0 if i == j else WALK for j in range(4)) for i in range(4)),
 )
-SCENARIOS = [
+DRIFT = drift_rates(200, [0.8, 0.8, 0.8, 4], [4, 0.8, 0.8, 0.8])
+TUNING_SCENARIOS = [
     Scenario("constant", constant_rates(200, [0.8] * 4), 1, 200),
     Scenario("shock", shock_rates(200, [0.8] * 4, 0, 4, 81, 120), 81, 120),
-    Scenario("drift", drift_rates(200, [0.8, 0.8, 0.8, 4], [4, 0.8, 0.8, 0.8]), 1, 200),
+    Scenario("drift", DRIFT, 1, 200),
+]
+# A surprise: the settings were frozen before this situation existed.
+SCENARIOS = TUNING_SCENARIOS + [
+    Scenario("shock + drift", add_shock(DRIFT, 1, 4, 81, 120), 81, 120),
 ]
 PLAYERS = [
     "equal split",

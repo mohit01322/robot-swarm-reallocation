@@ -20,7 +20,7 @@ CLEAR_STEPS, HORIZONS = [3, 5, 8, 12, 20, 30, 50], [4, 6, 8, 10, 12, 15]
 def forecast_error(name: str, option: dict) -> float:
     """Average squared miss when predicting 1 to WALK + 1 steps ahead."""
     misses = []
-    for scenario in ex.SCENARIOS:
+    for scenario in ex.TUNING_SCENARIOS:
         # Put all 20 seeds side by side, as if they were 80 zones. Much faster.
         boxes = np.hstack([sample_arrivals(scenario.rates, s) for s in ex.TUNING_SEEDS])
         start = np.tile(scenario.rates[0], len(ex.TUNING_SEEDS))
@@ -39,7 +39,7 @@ def total_wait(name: str, settings: dict) -> float:
             lambda sc: ex.make_controller(name, sc, settings),
             scenario, ex.TUNING_SEEDS, ex.CONFIG,
         )[0].mean()
-        for scenario in ex.SCENARIOS
+        for scenario in ex.TUNING_SCENARIOS
     ]
     return float(np.mean(waits))
 
