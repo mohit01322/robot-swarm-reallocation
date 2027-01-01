@@ -1,4 +1,4 @@
-"""Run every controller once on the 30 test seeds, with the frozen settings."""
+"""Run every controller once on the 1,000 test seeds, with the frozen settings."""
 
 import csv
 import json
@@ -16,7 +16,7 @@ PRICES = [0, 0.03, 0.1, 0.3, 1]  # the walking price sweep, shock only
 
 
 def run(job):
-    """One player in one situation at one walking price, on all 30 seeds."""
+    """One player in one situation at one walking price, on all test seeds."""
     name, scenario_number, price = job
     settings = {**SETTINGS, "walk_price": price}
     return run_seeds(
@@ -35,25 +35,23 @@ def save(filename: str, rows: list[dict]) -> None:
 def main():
     frozen = SETTINGS["walk_price"]
     jobs = [(n, i, frozen) for i, n in product(range(len(ex.SCENARIOS)), ex.PLAYERS)]
-    sweep = [("MPC", 1, price) for price in PRICES]  # 1 = shock
+    jobs += [("MPC", 1, price) for price in PRICES if price != frozen]  # 1 = shock
+    outcomes = {}
     with ProcessPoolExecutor() as pool:
-        outcomes = dict(zip(jobs + sweep, pool.map(run, jobs + sweep)))
+        for job, outcome in zip(jobs, pool.map(run, jobs)):
+            outcomes[job] = outcome
+            print(f"{len(outcomes)} of {len(jobs)} done", flush=True)
 
-    runs, summary = [], []
-    for name, i, _ in jobs:
+    summary = []
+    for i, name in product(range(len(ex.SCENARIOS)), ex.PLAYERS):
         waits, trips = outcomes[name, i, frozen]
-        scenario = ex.SCENARIOS[i].name
-        for seed, wait, trip in zip(ex.TEST_SEEDS, waits, trips):
-            runs.append(dict(scenario=scenario, controller=name, seed=seed,
-                             wait=round(wait, 6), trips=trip))
         c = compare(waits, outcomes["MPC", i, frozen][0])  # this one minus MPC
         summary.append(dict(
-            scenario=scenario, controller=name,
+            scenario=ex.SCENARIOS[i].name, controller=name,
             wait=round(waits.mean(), 3), trips=round(trips.mean(), 1),
             mpc_saves=round(c.saving, 3), low=round(c.low, 3), high=round(c.high, 3),
             mpc_wins=c.wins, mpc_losses=c.losses, ties=c.ties,
         ))
-    save("runs.csv", runs)
     save("summary.csv", summary)
     save("price_sweep.csv", [
         dict(walk_price=price, wait=round(outcomes["MPC", 1, price][0].mean(), 3),
