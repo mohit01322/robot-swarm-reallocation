@@ -1,5 +1,6 @@
 """Choose every setting on the 100 tuning seeds and freeze them in a file."""
 
+import csv
 import json
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
@@ -12,10 +13,28 @@ from swarm import experiment as ex
 from swarm.arrivals import sample_arrivals
 from swarm.evaluation import run_seeds
 
-ALPHAS, BETAS = [0.02, 0.05, 0.1, 0.2], [0.01, 0.02, 0.05]
-SLACKS, THRESHOLDS = [0.5, 1, 1.5], [4, 8, 12, 16]
-# CLEAR_STEPS of 100, 200 and 1,000 were tried too: the score changed by under 2%.
-CLEAR_STEPS, HORIZONS = [3, 5, 8, 12, 20, 30, 50], [4, 6, 8, 10, 12, 15]
+
+def options(**lists) -> list[dict]:
+    """Every combination: options(a=[1, 2], b=[3, 4]) gives 4 dictionaries."""
+    return [dict(zip(lists, values)) for values in product(*lists.values())]
+
+
+ALPHA, BETA = [0.02, 0.05, 0.1, 0.2], [0.01, 0.02, 0.05]
+MARGIN, CLEAR_STEPS = [0, 1, 1.5, 2, 3, 4, 5], [5, 12, 30, 50, 100, 200]
+HORIZON, WALK_PRICE = [4, 6, 8, 10, 12, 15], [0, 0.1, 0.3, 0.5, 1, 2]
+FORECASTERS = {
+    "recent average": options(alpha=ALPHA),
+    "Holt": options(alpha=ALPHA, beta=BETA),
+    "Holt + CUSUM": options(
+        alpha=ALPHA, beta=BETA, slack=[0.5, 1, 1.5], threshold=[4, 8, 12, 16]
+    ),
+}
+PLAYERS = {
+    "square-root + recent average": options(margin=MARGIN),
+    "queue-aware + recent average": options(margin=MARGIN, clear_steps=CLEAR_STEPS),
+    "queue-aware + Holt + CUSUM": options(margin=MARGIN, clear_steps=CLEAR_STEPS),
+    "MPC": options(horizon=HORIZON, walk_price=WALK_PRICE),
+}
 
 
 def forecast_error(name: str, option: dict) -> float:
@@ -33,8 +52,9 @@ def forecast_error(name: str, option: dict) -> float:
     return float(np.mean(misses))
 
 
-def total_wait(name: str, settings: dict) -> float:
+def total_wait(name: str, settings: dict, option: dict) -> float:
     """Average wait on the tuning seeds, averaged over the three situations."""
+    settings = {**settings, name: option}
     waits = [
         run_seeds(
             lambda sc: ex.make_controller(name, sc, settings),
@@ -45,38 +65,29 @@ def total_wait(name: str, settings: dict) -> float:
     return float(np.mean(waits))
 
 
-def best(pool, title: str, score, options: list):
-    """Score every option at the same time and return the lowest."""
-    scores = list(pool.map(score, options))
-    winner = options[int(np.argmin(scores))]
-    print(f"{title}: tried {len(options)}, best score {min(scores):.4f}")
-    return winner
-
-
 def main():
-    grids = {
-        "recent average": [dict(alpha=a) for a in ALPHAS],
-        "Holt": [dict(alpha=a, beta=b) for a, b in product(ALPHAS, BETAS)],
-        "Holt + CUSUM": [
-            dict(alpha=a, beta=b, slack=k, threshold=t)
-            for a, b, k, t in product(ALPHAS, BETAS, SLACKS, THRESHOLDS)
-        ],
-    }
-    # The walking price is picked by hand before any result, never tuned.
-    settings = {"walk_price": 0.1}
+    settings, table = {}, []
     with ProcessPoolExecutor() as pool:
-        for name, options in grids.items():
-            settings[name] = best(pool, name, partial(forecast_error, name), options)
-        for player, key, values in [
-            ("queue-aware + recent average", "clear_steps_average", CLEAR_STEPS),
-            ("queue-aware + Holt + CUSUM", "clear_steps_forecast", CLEAR_STEPS),
-            ("MPC", "horizon", HORIZONS),
-        ]:
-            options = [{**settings, key: value} for value in values]
-            settings = best(pool, player, partial(total_wait, player), options)
-    Path("results").mkdir(exist_ok=True)
+        for name, choices in {**FORECASTERS, **PLAYERS}.items():
+            if name in FORECASTERS:
+                score = partial(forecast_error, name)
+            else:
+                score = partial(total_wait, name, settings)
+            scores = []
+            for number in pool.map(score, choices):  # all cores at the same time
+                scores.append(number)
+                print(f"\r{name}: {len(scores)} of {len(choices)}", end="", flush=True)
+            settings[name] = choices[int(np.argmin(scores))]  # the lowest score wins
+            print(f", best {settings[name]}, score {min(scores):.4f}")
+            for option, number in zip(choices, scores):
+                row = dict(name=name, option=json.dumps(option), score=round(number, 4))
+                table.append(row)
+
     Path("results/settings.json").write_text(json.dumps(settings, indent=2) + "\n")
-    print(json.dumps(settings, indent=2))
+    with open("results/tuning.csv", "w", newline="") as file:
+        writer = csv.DictWriter(file, table[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(table)
 
 
 if __name__ == "__main__":

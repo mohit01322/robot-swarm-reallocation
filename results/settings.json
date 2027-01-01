@@ -1,5 +1,4 @@
 {
-  "walk_price": 0.1,
   "recent average": {
     "alpha": 0.1
   },
@@ -13,7 +12,19 @@
     "slack": 1,
     "threshold": 12
   },
-  "clear_steps_average": 50,
-  "clear_steps_forecast": 50,
-  "horizon": 10
+  "square-root + recent average": {
+    "margin": 2
+  },
+  "queue-aware + recent average": {
+    "margin": 3,
+    "clear_steps": 30
+  },
+  "queue-aware + Holt + CUSUM": {
+    "margin": 3,
+    "clear_steps": 30
+  },
+  "MPC": {
+    "horizon": 10,
+    "walk_price": 0.5
+  }
 }

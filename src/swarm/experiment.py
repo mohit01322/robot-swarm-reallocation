@@ -25,7 +25,7 @@ TUNING_SCENARIOS = [
     Scenario("shock", shock_rates(200, [0.8] * 4, 0, 4, 81, 120), 81, 120),
     Scenario("drift", DRIFT, 1, 200),
 ]
-# A surprise: the settings were frozen before this situation existed.
+# A surprise: no setting is ever tuned on this situation.
 SCENARIOS = TUNING_SCENARIOS + [
     Scenario("shock + drift", add_shock(DRIFT, 1, 4, 81, 120), 81, 120),
 ]
@@ -39,12 +39,7 @@ PLAYERS = [
     "MPC with true rates",
 ]
 TUNING_SEEDS = range(0, 100)
-TEST_SEEDS = range(4000, 5000)  # new seeds, used only for the final test
-
-
-def queue_aware(start, forecaster, clear_steps: int) -> WithForecast:
-    staffing = QueueAwareStaffing(CONFIG, start, clear_steps)
-    return WithForecast(staffing, forecaster, steps_ahead=WALK)
+TEST_SEEDS = range(5000, 6000)  # new seeds, used only for the final test
 
 
 def make_forecaster(name: str, start, s: dict):
@@ -58,7 +53,7 @@ def make_forecaster(name: str, start, s: dict):
 
 
 def make_controller(name: str, scenario: Scenario, s: dict):
-    """Build a NEW controller. s = all the settings."""
+    """Build a NEW controller. s[name] holds the settings of one player."""
     start = scenario.rates[0]
 
     def forecaster(which):
@@ -67,12 +62,14 @@ def make_controller(name: str, scenario: Scenario, s: dict):
     if name == "equal split":
         return EqualSplit()
     if name == "square-root + recent average":
-        staffing = SquareRootStaffing(CONFIG, start)
-        return WithForecast(staffing, forecaster("recent average"), steps_ahead=WALK)
+        rule = SquareRootStaffing(CONFIG, start, **s[name])
+        return WithForecast(rule, forecaster("recent average"), steps_ahead=WALK)
     if name == "queue-aware + recent average":
-        return queue_aware(start, forecaster("recent average"), s["clear_steps_average"])
+        rule = QueueAwareStaffing(CONFIG, start, **s[name])
+        return WithForecast(rule, forecaster("recent average"), steps_ahead=WALK)
     if name == "queue-aware + Holt + CUSUM":
-        return queue_aware(start, forecaster("Holt + CUSUM"), s["clear_steps_forecast"])
+        rule = QueueAwareStaffing(CONFIG, start, **s[name])
+        return WithForecast(rule, forecaster("Holt + CUSUM"), steps_ahead=WALK)
     if name == "MPC":
         chosen = forecaster("Holt + CUSUM")
     elif name == "MPC without CUSUM":
@@ -81,4 +78,4 @@ def make_controller(name: str, scenario: Scenario, s: dict):
         chosen = TrueRates(scenario.rates)
     else:
         raise ValueError(f"unknown controller: {name}")
-    return MPC(CONFIG, chosen, s["horizon"], s["walk_price"])
+    return MPC(CONFIG, chosen, **s["MPC"])
