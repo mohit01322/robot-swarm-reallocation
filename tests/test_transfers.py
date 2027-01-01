@@ -30,3 +30,7 @@ def test_transfers_never_break_the_rules(seed):
     assert (moves.sum(axis=1) <= spare).all()
     assert (moves.sum(axis=0) <= short).all()
     assert moves.sum() == min(spare.sum(), short.sum())
+
+def test_nobody_walks_when_no_zone_is_short():
+    moves = plan_transfers(np.array([0, 2, 4]), np.array([0, 0, 0]), TAU)
+    assert moves.tolist() == [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
